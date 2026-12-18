@@ -1,0 +1,35 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+build/
+dist/
+release/
+
+# Local runtime data
+workspace/
+runtime/
+*.log
+
+# Gaussian Splatting: keep the patched source (CPU mode needs it),
+# skip demo assets, the viewer and compiled output
+tools/gaussian/assets/
+tools/gaussian/SIBR_viewers/
+tools/gaussian/**/*.pyd
+tools/gaussian/**/*.obj
+tools/gaussian/**/*.egg-info/
+
+# Editor settings (machine-specific paths)
+.vscode/
+
+# Secrets
+.env
+
+# Test / coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml

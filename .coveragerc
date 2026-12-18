@@ -1,0 +1,21 @@
+[run]
+# Measure the app's own code, not tests, venv or third-party tools
+source =
+    app
+    core
+    services
+    utils
+branch = True
+omit =
+    */__pycache__/*
+
+[report]
+show_missing = True
+skip_empty = True
+precision = 1
+exclude_also =
+    if __name__ == .__main__.:
+    raise NotImplementedError
+
+[html]
+directory = htmlcov

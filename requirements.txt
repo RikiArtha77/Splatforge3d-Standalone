@@ -1,0 +1,56 @@
+# Developer environment (Python 3.10).
+# End users don't need this: the installer ships everything.
+#
+# The CUDA build of torch also runs on computers without a GPU (slow mode).
+#
+# Recreate a deleted venv (no compiler needed):
+#   py -3.10 -m venv venv
+#   venv\Scripts\python -m pip install -r requirements.txt
+#
+# The CUDA extensions used by normal mode are not on PyPI. They are
+# installed from the prebuilt wheels in wheels/ (Python 3.10, torch 2.7.1+cu118).
+# If torch changes, rebuild them with tools\build_wheels.bat
+# (needs CUDA Toolkit 11.8 + Visual Studio Build Tools).
+
+--extra-index-url https://download.pytorch.org/whl/cu118
+--find-links wheels
+
+# =========================
+# UI
+# =========================
+PyQt6==6.11.0
+
+# =========================
+# AI / CUDA
+# =========================
+torch==2.7.1+cu118
+torchvision==0.22.1+cu118
+
+# =========================
+# GAUSSIAN SPLATTING
+# =========================
+numpy==2.2.6
+opencv-python==4.13.0.92
+Pillow==12.2.0
+plyfile==1.1.3
+tqdm==4.67.3
+
+# CUDA extensions (prebuilt, from wheels/)
+diff-gaussian-rasterization==0.0.0
+simple-knn==0.0.0
+fused-ssim==0.0.0
+
+# =========================
+# BUILD
+# =========================
+pyinstaller==6.20.0
+setuptools
+wheel
+ninja
+
+# =========================
+# TEST
+# =========================
+pytest==9.2.0
+pytest-cov==7.1.0
+coverage==7.16.2
